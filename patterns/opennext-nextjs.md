@@ -3,7 +3,9 @@
 **Impact:** HIGH  
 **Tags:** opennext, nextjs, workers
 
-Handoff detail lives in `nextjs-specialist` `deployment-workers.md`. Cloudflare-specific reminders:
+Handoff detail lives in `nextjs-specialist` `patterns/deployment-workers.md`. Cloudflare-specific reminders:
+
+> **New projects:** Cloudflare now recommends [vinext](https://developers.cloudflare.com/workers/framework-guides/web-apps/nextjs/) (beta) for new Next.js apps on Workers and positions its OpenNext guide for maintaining existing apps.
 
 ## Feature matrix (verify current docs)
 
@@ -13,12 +15,12 @@ Handoff detail lives in `nextjs-specialist` `deployment-workers.md`. Cloudflare-
 | Server Actions | ✅ |
 | `'use cache'` | ✅ (experimental in Next) |
 | Image optimization | ✅ via Cloudflare Images binding |
-| Node.js Middleware | ⚠️ Not yet supported |
+| Node.js Middleware | ⚠️ Experimental since `@opennextjs/cloudflare` 1.20.3 (build warns it is not officially maintained; Cloudflare's guide still lists it as unsupported) |
 
 ## Bundle size / cold start
 
-- Keep `@opennextjs/cloudflare` >= 1.3.0 (SSRF CVE fix)
-- v1.2+ reduced bundle size by dropping babel preload of all routes
+- Stay on a current `@opennextjs/cloudflare` 1.20.x or later (1.3.0 is the old SSRF CVE floor — far behind current)
+- v1.2+ reduced bundle size by dropping babel preload of all routes (historical)
 - Run `wrangler check startup` on built worker
 
 ## Access + Worker

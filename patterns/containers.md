@@ -6,7 +6,7 @@
 
 ## Default: stay on Workers
 
-**Workers bill CPU time; Containers bill wall time.** A request spending 3ms computing and 200ms waiting costs ~3ms on Workers and ~203ms on Containers — often **100–500×** more on Containers for I/O-heavy work.
+**Workers bill CPU time. Containers bill CPU on active usage (per vCPU-second), but memory and disk on the provisioned size of the instance type for as long as the instance is running** (until it sleeps). Idle I/O wait on a Container costs no CPU, but it still costs memory and disk. Verify current rates: [Containers pricing](https://developers.cloudflare.com/containers/platform/pricing/). (Active-CPU billing replaced provisioned-CPU billing on 2025-11-21.)
 
 Before Containers: can you **stream**, **chunk**, or write intermediate state to R2/D1?
 
@@ -23,7 +23,7 @@ See `cost-modelling.md` for billing mental model.
 | Runtime | JS/TS/Python/WASM | Go, Java, .NET, arbitrary Docker |
 | Filesystem | None | Up to ~20 GB disk |
 
-**Workers still win on I/O wait** — 5 min wall waiting on APIs is free CPU-wise on Workers.
+**Workers still win on I/O wait** — 5 min wall waiting on APIs is free CPU-wise on Workers, while a Container pays memory + disk for the whole wait.
 
 **Media:** try Media Transformations / Worker bindings before Container transcode.
 
@@ -86,7 +86,7 @@ Mitigations:
 
 1. **Architectural** — Worker ack immediately; deliver result async
 2. **Pre-warm** — lightweight ping before known heavy work
-3. **`sleepAfter`** — longer idle before sleep (pay idle wall time)
+3. **`sleepAfter`** — longer idle before sleep (pay provisioned memory + disk while idle)
 4. **Image optimisation** — secondary; still seconds
 
 Batch jobs, queue consumers, workflow steps: cold start often acceptable.
@@ -136,7 +136,7 @@ Propagate trace/request ID Worker → DO → Container.
 - **Default fleet:** Python agents on Coolify via Tunnel — not Containers unless porting a specific binary
 - Container candidate: legacy Go service, GPU-less heavy transcode, queue job needing >128 MB RAM
 - Pull queue consumer on fleet may be simpler than Container for hybrid migration
-- Interactive shop UX stays on Workers + Hyperdrive → Postgres
+- Interactive shop UX stays on Workers → Postgres SSOT (Hyperdrive or HTTP data API)
 
 Workflow step exceeding Worker memory/CPU → Container binding from Workflow step (verify current integration docs).
 
