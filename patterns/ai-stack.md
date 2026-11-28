@@ -55,7 +55,7 @@ Under load: GPU queueing raises P99 — plan fallbacks (cache, alternate provide
 | Simple chat history | DO + Workers AI |
 | Tools, multi-step agents | [agents-sdk.md](agents-sdk.md) |
 
-Vectorize limits (verify): e.g. 1536 dims, namespaces for multi-tenant, ~10M vectors/index paid.
+Vectorize limits (verify): e.g. 1536 dims, namespaces for multi-tenant, 20M vectors/index (raised from 10M on 2026-08-04).
 
 ---
 

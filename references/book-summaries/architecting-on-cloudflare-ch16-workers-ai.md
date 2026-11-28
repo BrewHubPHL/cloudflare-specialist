@@ -59,6 +59,8 @@ binding = "AI"
 ```
 
 ```typescript
+// Note (2026-11): this model id was deprecated 2026-05-30 (the -fast variant stays active).
+// Pick a current model from https://developers.cloudflare.com/workers-ai/models/ before copying.
 const response = await env.AI.run("@cf/meta/llama-3.1-8b-instruct", {
   messages: [
     { role: "system", content: "You are a helpful assistant." },

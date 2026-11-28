@@ -75,7 +75,7 @@ Ephemeral isolates — coordinate through Durable Objects or KV.
 Sub-ms cold starts — this is a Lambda concern, not Workers.
 
 ### ❌ `await fetch()` to external API inside long DB transaction
-Hold connections briefly — see supabase-specialist.
+Hold connections briefly — see `supabase-specialist`.
 
 ### ❌ Blocking `waitUntil` promises you need for correctness
 `waitUntil` is best-effort; money paths must complete before response.
@@ -488,7 +488,7 @@ Sleeping instances call old interface for days — version bindings like public 
 ## Containers
 
 ### ❌ Containers for I/O-heavy API orchestration
-Wall-time billing vs Workers CPU billing — often 100–500× more expensive.
+Containers bill provisioned memory + disk for as long as the instance is awake (CPU on active use only); Workers bill CPU only. Idle I/O wait still costs on Containers — try Workers streaming first.
 
 ### ❌ Containers before streaming/chunking attempt
 Restructure to Workers + R2 streams first — one week refactor often pays back at scale.

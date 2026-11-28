@@ -50,8 +50,8 @@ Edge (Workers)
   └── Route to fleet when domain tools needed
 
 Fleet (Coolify / Tunnel + HMAC)
-  ├── Python agents — brewery ERP, inventory, scheduling
-  └── Postgres SSOT via Hyperdrive from edge
+  ├── Python agents — domain agents (chat, staff tools)
+  └── Postgres SSOT (Hyperdrive or HTTP data API from edge)
 ```
 
 Edge agents: narrow scope (lookup, ticket create, doc Q&A). **No** payment or account mutation without Postgres-backed Workflow + human approval.

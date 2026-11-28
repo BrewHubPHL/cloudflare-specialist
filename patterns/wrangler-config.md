@@ -10,7 +10,7 @@ Newer binding features are JSON-first. Commit `wrangler.jsonc` to git — never 
 ```jsonc
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "brewhub-api",
+  "name": "my-api",
   "main": "src/index.ts",
   "compatibility_date": "2026-06-14",
   "compatibility_flags": ["nodejs_compat"],

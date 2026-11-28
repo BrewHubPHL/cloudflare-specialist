@@ -25,7 +25,7 @@ Create tunnel: **Zero Trust → Access → Tunnels → Create** — Docker/syste
 1. **One tunnel per machine** — many hostnames as routes inside it.
 2. **Outbound-only** — `cloudflared` initiates connections; no port-forwarding on gateway.
 3. **Every human hostname** gets a Cloudflare Access application (email/OIDC policy).
-4. **Machine-to-machine** uses **service tokens** (Service Auth policy) — shared token identity can access multiple apps.
+4. **Machine-to-machine** uses **service tokens** (Service Auth policy). One token may span several apps, but scope tokens by trust level: e.g. a read-only token for health probes, a separate one for a write-capable bridge, so a leaked low-trust token can't open a high-trust door.
 5. **Most specific Access path wins** — e.g. `/api/health` with Service Auth alongside email-only parent hostname.
 
 ## Published application route shapes
@@ -38,7 +38,7 @@ Create tunnel: **Zero Trust → Access → Tunnels → Create** — Docker/syste
 
 ## Service token flow (Worker → protected origin)
 
-1. Create service token in Zero Trust → Service Auth
+1. Create service token in Zero Trust → Service Auth (one per trust level, not one for everything)
 2. Add **Service Auth** policy to existing Access app (don't create duplicate per-hostname app)
 3. Worker sends `CF-Access-Client-Id` + `CF-Access-Client-Secret` headers
 4. Health monitors: treat HTTP 302 to Access login as **DOWN** (`redirect: 'manual'`)

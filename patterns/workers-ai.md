@@ -30,7 +30,9 @@ binding = "AI"
 ```
 
 ```typescript
-const result = await env.AI.run("@cf/meta/llama-3.1-8b-instruct", {
+// Model ids get retired: check the live catalog (https://developers.cloudflare.com/workers-ai/models/)
+// before copying. @cf/meta/llama-3.1-8b-instruct was deprecated 2026-05-30; the -fast variant stays.
+const result = await env.AI.run("@cf/meta/llama-3.1-8b-instruct-fast", {
   messages: [
     { role: "system", content: "Classify support tickets as billing|technical|general." },
     { role: "user", content: ticketText },
@@ -44,12 +46,12 @@ const result = await env.AI.run("@cf/meta/llama-3.1-8b-instruct", {
 
 ## Model selection (cost order)
 
-1. **Smallest model that passes blind human eval** — start Llama 3.1 8B
+1. **Smallest model that passes blind human eval** — start with a small active model (e.g. `llama-3.1-8b-instruct-fast` or `glm-4.7-flash`; verify in the live catalog)
 2. **max_tokens** — cap to actual need (classification: ~10–50)
 3. **Caching** — AI Gateway exact match; KV for custom keys
 4. **Input size** — RAG/chunking vs stuffing context → [rag-vectorize.md](rag-vectorize.md)
 
-Escalate to 70B / Kimi / external only with measured quality gaps — not intuition.
+Escalate to a larger model (e.g. `llama-3.3-70b-instruct-fp8-fast`, `kimi-k2.6`) or external only with measured quality gaps — not intuition. `llama-3.1-70b-instruct` was deprecated 2026-05-30 too.
 
 Embeddings: pick one model (e.g. BGE), match Vectorize dimensions — re-embedding is expensive.
 

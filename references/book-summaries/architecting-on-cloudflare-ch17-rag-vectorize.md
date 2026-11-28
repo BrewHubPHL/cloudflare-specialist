@@ -49,7 +49,7 @@ Default start: **semantic chunks 300–500 tokens, 10–15% overlap**.
 
 ## Vectorize
 
-- **10M vectors/index** (paid) — multi-index routing beyond
+- **10M vectors/index** (paid) — multi-index routing beyond *(raised to 20M on 2026-08-04 — verify current limit)*
 - **768 dims** (`bge-base-en-v1.5`) default; never mix embedding models
 - **Namespaces** for tenant isolation within index
 - Store **chunk text in metadata** (≤10 KB) — vectors alone insufficient

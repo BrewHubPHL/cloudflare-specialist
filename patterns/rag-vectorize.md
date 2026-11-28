@@ -56,7 +56,7 @@ if (!results.matches.length || results.matches[0].score < 0.8) {
 
 | Limit | Implication |
 |-------|-------------|
-| 10M vectors / index | ~2M docs × 5 chunks — multi-index beyond |
+| 20M vectors / index (since 2026-08-04; verify) | ~4M docs × 5 chunks — multi-index beyond |
 | 1536 max dimensions | Pick model once (`bge-base` 768 default) |
 | Never mix embedding models | Reindex entire corpus on change |
 
@@ -67,7 +67,8 @@ if (!results.matches.length || results.matches[0].score < 0.8) {
 ```typescript
 const embedding = await env.AI.run('@cf/baai/bge-base-en-v1.5', { text: query });
 const chunks = await vectorSearch(embedding, env);
-const answer = await env.AI.run('@cf/meta/llama-3.1-8b-instruct', {
+// Pick an active model from the live catalog; the base llama-3.1-8b-instruct was deprecated 2026-05-30.
+const answer = await env.AI.run('@cf/meta/llama-3.1-8b-instruct-fast', {
   messages: [
     { role: 'system', content: 'Answer only from provided context. Cite sources.' },
     { role: 'user', content: `Context:\n${formatChunks(chunks)}\n\nQuestion: ${query}` },
